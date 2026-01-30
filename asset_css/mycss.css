@@ -1,0 +1,438 @@
+/* style.css - South African Rand version */
+:root {
+    --primary-blue: #003366;
+    --secondary-blue: #0066cc;
+    --accent-green: #00a86b;
+    --light-gray: #f5f7fa;
+    --medium-gray: #e1e5eb;
+    --dark-gray: #6c757d;
+    --white: #ffffff;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--light-gray);
+    color: #333;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Header Styles - Added South African touch */
+header {
+    background: linear-gradient(135deg, var(--primary-blue) 0%, #007749 100%); /* Added green from SA flag */
+    color: white;
+    padding: 2rem 0;
+    border-radius: 0 0 20px 20px;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+}
+
+header::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100px;
+    height: 100px;
+    background: linear-gradient(135deg, #FFB81C 0%, #E03C31 100%); /* SA flag colors */
+    opacity: 0.1;
+    border-radius: 0 0 0 100%;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    position: relative;
+    z-index: 1;
+}
+
+.logo i {
+    color: #FFB81C; /* SA flag yellow */
+}
+
+header h1 {
+    font-size: 2.2rem;
+    margin-bottom: 0.5rem;
+    position: relative;
+    z-index: 1;
+}
+
+header p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    max-width: 600px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Main Content Layout */
+.main-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+@media (max-width: 768px) {
+    .main-content {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Card Styles */
+.calculator-card, .results-card {
+    background: var(--white);
+    border-radius: 15px;
+    padding: 2rem;
+    box-shadow: var(--shadow);
+}
+
+.results-card {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Typography */
+h2 {
+    color: var(--primary-blue);
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid var(--medium-gray);
+}
+
+h3 {
+    color: var(--dark-gray);
+    margin: 1.5rem 0 1rem;
+    font-size: 1.2rem;
+}
+
+/* Input Group Styles */
+.input-group {
+    margin-bottom: 1.5rem;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--primary-blue);
+}
+
+.slider-container {
+    margin-top: 0.5rem;
+}
+
+.slider-value {
+    font-weight: 700;
+    color: #007749; /* SA green */
+    font-size: 1.1rem;
+}
+
+.slider-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 5px;
+    color: var(--dark-gray);
+    font-size: 0.9rem;
+}
+
+/* Range Slider */
+input[type="range"] {
+    width: 100%;
+    height: 8px;
+    border-radius: 4px;
+    background: var(--medium-gray);
+    outline: none;
+    margin: 10px 0;
+    -webkit-appearance: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #007749; /* SA green */
+    cursor: pointer;
+    border: 3px solid white;
+    box-shadow: 0 0 5px rgba(0,0,0,0.2);
+}
+
+input[type="range"]::-moz-range-thumb {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #007749;
+    cursor: pointer;
+    border: 3px solid white;
+    box-shadow: 0 0 5px rgba(0,0,0,0.2);
+}
+
+/* Currency Input - Updated for Rand */
+.currency-input {
+    position: relative;
+}
+
+.currency-input span {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-weight: 600;
+    color: #007749; /* SA green */
+    font-size: 1.1rem;
+}
+
+.currency-input input, select {
+    width: 100%;
+    padding: 12px 12px 12px 35px;
+    border: 2px solid var(--medium-gray);
+    border-radius: 8px;
+    font-size: 1.1rem;
+    transition: var(--transition);
+}
+
+select {
+    padding-left: 12px;
+}
+
+.currency-input input:focus, select:focus {
+    border-color: #007749;
+    outline: none;
+}
+
+/* Toggle Options */
+.toggle-group {
+    display: flex;
+    gap: 1rem;
+    margin-top: 0.5rem;
+}
+
+.toggle-option {
+    flex: 1;
+    text-align: center;
+    padding: 12px;
+    border: 2px solid var(--medium-gray);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: var(--transition);
+    font-weight: 600;
+}
+
+.toggle-option:hover {
+    background-color: rgba(0, 119, 73, 0.05);
+}
+
+.toggle-option.active {
+    background-color: #007749;
+    color: white;
+    border-color: #007749;
+}
+
+/* Hint and Disclaimer */
+.hint {
+    font-size: 0.9rem;
+    color: var(--dark-gray);
+    margin-top: 5px;
+    font-style: italic;
+}
+
+.disclaimer {
+    background-color: rgba(0, 119, 73, 0.05);
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 2rem;
+    border-left: 4px solid #FFB81C; /* SA yellow */
+}
+
+.disclaimer p {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: var(--primary-blue);
+}
+
+.disclaimer i {
+    color: #007749;
+    margin-top: 3px;
+}
+
+/* Premium Display */
+.premium-display {
+    text-align: center;
+    padding: 2rem;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-radius: 10px;
+    margin-bottom: 2rem;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.premium-label {
+    font-size: 1.2rem;
+    color: var(--dark-gray);
+    font-weight: 600;
+}
+
+.premium-amount {
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: #007749;
+    margin: 1rem 0;
+    transition: var(--transition);
+}
+
+.premium-period {
+    font-size: 1.2rem;
+    color: var(--dark-gray);
+    margin-bottom: 1.5rem;
+}
+
+.annual-equivalent {
+    background-color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    margin: 1rem auto;
+    display: inline-block;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    color: #007749;
+    font-weight: 600;
+}
+
+.quote-expiry {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: var(--dark-gray);
+    font-size: 0.9rem;
+    margin-top: 1rem;
+}
+
+/* Breakdown Styles */
+.calculation-breakdown {
+    margin-top: 2rem;
+    text-align: left;
+}
+
+.breakdown-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--medium-gray);
+}
+
+.breakdown-total {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 0;
+    font-weight: 700;
+    font-size: 1.2rem;
+    border-top: 2px solid #007749;
+    margin-top: 10px;
+    color: #007749;
+}
+
+/* Button Styles */
+.action-buttons {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.btn-primary, .btn-secondary {
+    flex: 1;
+    padding: 15px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.btn-primary {
+    background-color: #007749;
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #005a36;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 119, 73, 0.3);
+}
+
+.btn-secondary {
+    background-color: var(--medium-gray);
+    color: #007749;
+}
+
+.btn-secondary:hover {
+    background-color: #d0d5dd;
+    transform: translateY(-2px);
+}
+
+/* Contact Prompt */
+.contact-prompt {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background-color: rgba(0, 119, 73, 0.05);
+    border-radius: 8px;
+    text-align: center;
+}
+
+.contact-prompt a {
+    color: #007749;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.contact-prompt a:hover {
+    text-decoration: underline;
+}
+
+/* Footer */
+footer {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--medium-gray);
+    color: var(--dark-gray);
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+/* SA specific styles */
+.fsp-badge {
+    display: inline-block;
+    background-color: #007749;
+    color: white;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    margin-left: 5px;
+}

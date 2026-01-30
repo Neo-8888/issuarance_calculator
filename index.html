@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InsureSA | Premium Calculator</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <link rel="stylesheet" href="asset_css/mycss.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-shield-alt"></i>
+                <span>InsureSA</span>
+            </div>
+            <h1>Car Insurance Premium Calculator</h1>
+            <p>Get an instant quote for your vehicle insurance in South African Rand. Adjust the values below to see how each factor affects your premium.</p>
+        </header>
+        
+        <main class="main-content">
+            <section class="calculator-card">
+                <h2>Your Information</h2>
+                
+                <div class="input-group">
+                    <label for="age">Driver's Age: <span class="slider-value" id="age-value">30</span> years</label>
+                    <div class="slider-container">
+                        <input type="range" id="age" name="age" min="18" max="80" value="30" class="slider">
+                        <div class="slider-labels">
+                            <span>18</span>
+                            <span>80</span>
+                        </div>
+                    </div>
+                    <div class="hint">Drivers under 25 or over 70 may see higher premiums.</div>
+                </div>
+                
+                <div class="input-group">
+                    <label for="carValue">Car Value (ZAR)</label>
+                    <div class="currency-input">
+                        <span>R</span>
+                        <input type="number" id="carValue" name="carValue" min="20000" max="2000000" value="250000" step="10000">
+                    </div>
+                    <div class="hint">Enter the current market value of your vehicle in South African Rand.</div>
+                </div>
+                
+                <div class="input-group">
+                    <label>Do you have a valid South African driver's license?</label>
+                    <div class="toggle-group">
+                        <div class="toggle-option active" id="license-yes">Yes</div>
+                        <div class="toggle-option" id="license-no">No</div>
+                    </div>
+                    <div class="hint">Drivers without a valid SA license may not be eligible for coverage.</div>
+                </div>
+                
+                <div class="input-group">
+                    <label for="coverage">Coverage Level</label>
+                    <select id="coverage" name="coverage">
+                        <option value="third-party">Third Party Only</option>
+                        <option value="comprehensive" selected>Comprehensive</option>
+                        <option value="premium">Premium Comprehensive</option>
+                    </select>
+                    <div class="hint">Higher coverage levels provide more protection but cost more.</div>
+                </div>
+                
+                <div class="input-group">
+                    <label for="claims">Number of claims in past 3 years</label>
+                    <select id="claims" name="claims">
+                        <option value="0" selected>0</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3 or more</option>
+                    </select>
+                    <div class="hint">More claims may increase your premium.</div>
+                </div>
+                
+                <div class="disclaimer">
+                    <p><i class="fas fa-info-circle"></i> This is an estimate only. Final premium may vary based on additional factors. All amounts are in South African Rand (ZAR).</p>
+                </div>
+            </section>
+            
+            <section class="results-card">
+                <h2>Your Premium</h2>
+                
+                <div class="premium-display">
+                    <div class="premium-label">Monthly Premium</div>
+                    <div class="premium-amount" id="premium-amount">R 0.00</div>
+                    <div class="premium-period">per month</div>
+                    
+                    <div class="annual-equivalent">
+                        <span>Annual equivalent: <strong id="annual-amount">R 0.00</strong></span>
+                    </div>
+                    
+                    <div class="quote-expiry">
+                        <i class="far fa-clock"></i>
+                        <span>Quote valid for 30 days</span>
+                    </div>
+                </div>
+                
+                <div class="calculation-breakdown">
+                    <h3>Premium Breakdown</h3>
+                    <div class="breakdown-item">
+                        <span>Base Rate</span>
+                        <span id="base-rate">R 0.00</span>
+                    </div>
+                    <div class="breakdown-item">
+                        <span>Age Factor</span>
+                        <span id="age-factor">R 0.00</span>
+                    </div>
+                    <div class="breakdown-item">
+                        <span>Car Value Factor</span>
+                        <span id="car-value-factor">R 0.00</span>
+                    </div>
+                    <div class="breakdown-item">
+                        <span>License Status</span>
+                        <span id="license-factor">R 0.00</span>
+                    </div>
+                    <div class="breakdown-item">
+                        <span>Coverage Level</span>
+                        <span id="coverage-factor">R 0.00</span>
+                    </div>
+                    <div class="breakdown-item">
+                        <span>Claims History</span>
+                        <span id="claims-factor">R 0.00</span>
+                    </div>
+                    <div class="breakdown-total">
+                        <span>Total Monthly Premium</span>
+                        <span id="total-premium">R 0.00</span>
+                    </div>
+                </div>
+                
+                <div class="action-buttons">
+                    <button class="btn-primary" id="download-quote">
+                        <i class="fas fa-download"></i> Download Quote (PDF)
+                    </button>
+                    <button class="btn-secondary" id="reset-calculator">
+                        <i class="fas fa-redo"></i> Reset Calculator
+                    </button>
+                </div>
+                
+                <div class="contact-prompt">
+                    <p>Ready to proceed? <a href="#">Contact an agent</a> to finalize your policy or call <strong>0860 123 456</strong>.</p>
+                </div>
+            </section>
+        </main>
+        
+        <footer>
+            <p>© 2023 InsureSA Insurance. All estimates are subject to terms and conditions. This calculator provides estimates only and does not constitute a binding offer. InsureSA is a registered financial services provider (FSP 12345).</p>
+        </footer>
+    </div>
+
+    <script src="asset_javascript/myfirstjs.js"></script>
+    <script src="asset_javascript/pdf_generator.js"></script>
+</body>
+</html>
